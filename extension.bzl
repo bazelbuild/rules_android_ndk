@@ -37,9 +37,17 @@ def _android_ndk_repository_extension_impl(module_ctx):
     )
 
     if hasattr(module_ctx, "extension_metadata"):
+        # A root configure tag can customize a toolchain registered by a dependency
+        # without importing its repository. Leave use_repo up to that root.
+        if root_modules or not module_ctx.modules[0].is_root:
+            return module_ctx.extension_metadata(reproducible = True)
+
+        # In the tagless setup documented in the README, the root imports the
+        # repository to register the toolchains itself.
+        regular = module_ctx.root_module_has_non_dev_dependency
         return module_ctx.extension_metadata(
-            root_module_direct_deps = ["androidndk"],
-            root_module_direct_dev_deps = [],
+            root_module_direct_deps = ["androidndk"] if regular else [],
+            root_module_direct_dev_deps = [] if regular else ["androidndk"],
             reproducible = True,
         )
 
