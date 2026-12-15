@@ -96,14 +96,7 @@ def _android_ndk_repository_common(ctx, ndk_path):
         {
             "{clang_directory}": clang_directory,
             "{exec_compatible_with}": repr(exec_compatible_with),
-        },
-        executable = False,
-    )
-
-    ctx.template(
-        "target_systems.bzl",
-        ctx.attr._template_target_systems,
-        {
+            "{repository_name}": repository_name,
         },
         executable = False,
     )
@@ -126,6 +119,7 @@ def _android_ndk_repository_common(ctx, ndk_path):
         ctx.attr._template_ndk_sysroot,
         {
             "{api_level}": str(api_level),
+            "{repository_name}": repository_name,
         },
         executable = False,
     )
@@ -172,10 +166,6 @@ _COMMON_ATTR = {
     ),
     "_template_ndk_sysroot": attr.label(
         default = Label(":BUILD.ndk_sysroot.tpl"),
-        allow_single_file = True,
-    ),
-    "_template_target_systems": attr.label(
-        default = Label("//:target_systems.bzl.tpl"),
         allow_single_file = True,
     ),
 }

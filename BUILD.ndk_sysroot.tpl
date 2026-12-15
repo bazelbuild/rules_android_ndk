@@ -1,6 +1,6 @@
 """Declarations for the NDK's Clang sysroot directory."""
 
-load("//:target_systems.bzl", "TARGET_SYSTEM_NAMES")
+load("@@{repository_name}//:target_systems.bzl", "TARGET_SYSTEM_NAMES")
 
 package(default_visibility = ["//visibility:public"])
 

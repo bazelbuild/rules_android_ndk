@@ -1,11 +1,9 @@
 """Top-level aliases."""
 
 load("@rules_cc//cc:cc_library.bzl", "cc_library")
-load("//:target_systems.bzl", "CPU_CONSTRAINT", "TARGET_SYSTEM_NAMES")
+load("@@{repository_name}//:target_systems.bzl", "CPU_CONSTRAINT", "TARGET_SYSTEM_NAMES")
 
 package(default_visibility = ["//visibility:public"])
-
-exports_files(["target_systems.bzl"])
 
 # A simple file group that includes all files with public visiblity.
 # This is useful to easily export NDK files outside of the bazel package,
