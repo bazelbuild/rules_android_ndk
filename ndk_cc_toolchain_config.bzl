@@ -1449,7 +1449,7 @@ def ndk_cc_toolchain_config(
         features = features,
         target_system_name = target_system_name,
         tool_paths = tool_paths,
-        **config
+        **config,
     )
 
 ### Declare a rule to wrap the crosstool configuration.
@@ -1494,7 +1494,7 @@ def ndk_cc_toolchain_config_rule_implementation(ctx):
             compiler = "clang",
             make_variables = [],
             target_libc = "bionic",
-        )
+        ),
     )
 
 ndk_cc_toolchain_config_rule = rule(
