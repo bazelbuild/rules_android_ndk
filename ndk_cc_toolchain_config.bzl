@@ -624,6 +624,10 @@ def ndk_cc_toolchain_config(
                     # attached terminal).
                     flags = ["-fdiagnostics-color"],
                 ),
+                flag_set(
+                    actions = actions.all_compile,
+                    flags = ["-DANDROID"],
+                ),
                 # These flags are used to enfore the NX (no execute) security feature
                 # in the generated machine code. This adds a special section to the
                 # generated shared libraries that instruct the Linux kernel to disable
